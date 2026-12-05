@@ -535,86 +535,120 @@ const BUILDERS = {
     B.anchor('city', 52, 16, -60);
   },
 
-  'valens': function (B) {
-    B.ground(125, 0);
-    B.box('city', 130, 0.5, 40, '#bfa67c', 0, 0.25, 6, { outline: 0 });
-    B.archWall('arcade', { width: 94, height: 25, depth: 7.2, count: 10, color: 0xffffff, texture: 'limestone', y: 0.4, archRatio: 0.62, topMargin: 0.1 });
-    // 桥墩加固与基部
-    const bay = 94 / 10;
-    for (let i = 0; i <= 10; i++) {
-      const x = -47 + i * bay;
-      B.box('piers', 6.2, 3.2, 9, tint('#cbb08a', -0.05).getHex(), x, 1.6, 0);
-      if (i > 0 && i < 10) B.box('piers', 4.6, 24, 1.4, tint('#c2a67f', -0.02).getHex(), x, 12.4, 4.1);
+  'pontcysyllte': function (B) {
+    B.ground(135, 0);
+    const spanCount = 19;
+    const width = 180;
+    const bay = width / spanCount;
+    const pierW = 2.2, pierWB = 3.4, pierD = 4.4;
+    const pierH = 34.5, baseY = -2, topY = baseY + pierH;
+    const troughY = 36;
+    const iron = '#5e6b64', ironDark = '#3f4b46';
+    const stone = '#c9b48c', stoneDark = '#a78f68';
+    const clear = bay - pierW;
+
+    // 迪河
+    B.river('valley', { length: 150, width: 32, color: '#5a9aae', y: 0.3, z: -8, seed: 3.2 });
+    for (let i = 0; i < 14; i++) {
+      B.rock('valley', -24 + Math.random() * 48, 0.5, -55 + Math.random() * 110, 2 + Math.random() * 3, 1.4, 2 + Math.random() * 3, '#b3a077');
     }
-    // 修补：墩面上的砖砌补丁，贴合墩面，不横穿拱洞
-    for (const [i, y, w, h, c] of [
-      [2, 9, 2.8, 1.6, '#b06a4e'],
-      [7, 15, 2.2, 2.0, '#a85c42'],
-      [4, 5, 2.4, 1.2, '#b06a4e']
-    ]) {
-      const x = -47 + i * bay;
-      B.box('repairs', w, h, 0.2, c, x, y, 4.72, { outline: 0.02 });
-    }
-    // 常春藤：贴着墩面往上爬，叶团半嵌进石面，不伸进拱洞
-    for (const i of [2, 4, 6, 8]) {
-      const x = -47 + i * bay;
-      B.box('__scenery', 0.16, 13, 0.16, '#4e6a3d', x - 0.9, 10.5, 4.84, { outline: 0.015 });
-      B.box('__scenery', 0.12, 8, 0.12, '#5a7546', x + 1.0, 7.5, 4.84, { outline: 0.015 });
-      for (let k = 0; k < 7; k++) {
-        const y = 4.2 + k * 2.6 + (i % 3) * 0.5;
-        const ox = (k % 2 ? 1 : -1) * (0.25 + (k % 3) * 0.2);
-        B.mesh('__scenery', new THREE.IcosahedronGeometry(1, 1), k % 2 ? '#5f7f45' : '#6f914f', {
-          x: x + ox, y, z: 4.86, sx: 0.95 + (k % 3) * 0.18, sy: 0.72 + (k % 2) * 0.22, sz: 0.2,
-          outline: 0.03, ry: k * 0.8
-        });
+
+    // 拱肋：圆弧带，拱肩是空的
+    function archBand(span, rise, thick, depth) {
+      const R = (span * span / 4 + rise * rise) / (2 * rise);
+      const cy = rise - R;
+      const th = Math.asin(span / (2 * R));
+      const shape = new THREE.Shape();
+      const N = 14;
+      for (let i = 0; i <= N; i++) {
+        const t = -th + (2 * th * i) / N;
+        const r = R + thick / 2;
+        const x = r * Math.sin(t), y = cy + r * Math.cos(t);
+        i ? shape.lineTo(x, y) : shape.moveTo(x, y);
       }
+      for (let i = N; i >= 0; i--) {
+        const t = -th + (2 * th * i) / N;
+        const r = R - thick / 2;
+        shape.lineTo(r * Math.sin(t), cy + r * Math.cos(t));
+      }
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 8 });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
     }
-    // 顶部水槽
-    const topY = 25.4;
-    B.box('channel', 94, 0.7, 4.6, '#b9a17b', 0, topY + 0.35, 0);
-    B.box('channel', 94, 1.5, 0.55, '#af9369', 0, topY + 1.2, 2.2);
-    B.box('channel', 94, 1.5, 0.55, '#af9369', 0, topY + 1.2, -2.2);
-    B.water('channel', 92, 3, '#7ba7b5', 0, topY + 1, 0);
 
+    // 石墩：上窄下宽
+    for (let i = 0; i <= spanCount; i++) {
+      const x = -width / 2 + i * bay;
+      const s = new THREE.Shape();
+      s.moveTo(-pierWB / 2, 0);
+      s.lineTo(pierWB / 2, 0);
+      s.lineTo(pierW / 2, pierH);
+      s.lineTo(-pierW / 2, pierH);
+      s.closePath();
+      const geo = new THREE.ExtrudeGeometry(s, { depth: pierD, bevelEnabled: false });
+      geo.translate(0, 0, -pierD / 2);
+      B.mesh('piers', geo, stone, { x, y: baseY, z: 0, outline: 0.014 });
+      B.box('piers', 4.6, 1.2, pierD + 0.8, stoneDark, x, baseY + 0.6, 0, { outline: 0.012 });
+      B.box('piers', 3.0, 0.55, pierD + 0.4, stoneDark, x, topY - 0.27, 0, { outline: 0.012 });
+    }
+    // 两端桥台
+    for (const x of [-width / 2 - 2, width / 2 + 2]) {
+      B.box('piers', 6, 3.2, 7, stone, x, topY + 1.5, 0, { outline: 0.012 });
+    }
 
-    for (let i = 0; i < 7; i++) B.tree('__scenery', -42 + i * 14, -16 - (i % 3) * 4, 12 + (i % 3) * 2, '#6f9a4a');
-    // 城市天际线（靠后一排挡住草地）
-    for (let i = 0; i < 12; i++) {
-      const x = -50 + i * 9, z = -34 - Math.random() * 8;
-      const w = 6 + Math.random() * 3, h = 6 + Math.random() * 7, d = 6;
-      B.box('__scenery', w, h, d, ['#d3b88f', '#c5a77d', '#ddc7a5'][i % 3], x, h / 2, z);
+    // 19 道拱肋
+    for (let i = 0; i < spanCount; i++) {
+      const x = -width / 2 + (i + 0.5) * bay;
+      B.mesh('arches', archBand(clear, 3.5, 0.42, 3.6), iron, { x, y: topY, z: 0, outline: 0.01 });
     }
-    const cityColors = ['#d3b88f', '#c5a77d', '#ddc7a5', '#bfa078'];
-    for (let i = 0; i < 30; i++) {
-      const x = -70 + Math.random() * 140;
-      const z = -28 - Math.random() * 55;
-      const w = 4 + Math.random() * 8, h = 8 + Math.random() * 16, d = 4 + Math.random() * 8;
-      B.box('city', w, h, d, cityColors[i % cityColors.length], x, h / 2, z);
+
+    // 铸铁水槽
+    B.box('trough', width + 4, 0.35, 4.6, iron, 0, troughY + 0.18, 0, { outline: 0.012 });
+    for (const s of [-1, 1]) {
+      B.box('trough', width + 4, 1.8, 0.28, iron, 0, troughY + 1.1, s * 2.3, { outline: 0.012 });
+      B.box('trough', width + 4, 0.08, 0.07, ironDark, 0, troughY + 0.9, s * 2.46, { outline: 0.004 });
+      B.box('trough', width + 4, 0.08, 0.07, ironDark, 0, troughY + 1.9, s * 2.46, { outline: 0.004 });
     }
-    // 清真寺与宣礼塔
-    B.box('city', 16, 10, 14, '#d8c19a', 26, 5, -30);
-    B.mesh('city', new THREE.SphereGeometry(7, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), '#9aa88a', { x: 26, y: 10, z: -30, outline: 0.02 });
-    for (const x of [20, 32]) {
-      B.cyl('city', 1.4, 1.6, 26, 8, '#d5bd93', x, 13, -26);
-      B.mesh('city', new THREE.ConeGeometry(2, 5, 8), '#8e9a7d', { x, y: 28.5, z: -26, outline: 0.02 });
+    // 槽内水
+    B.water('canal', width + 2, 3.6, '#5a9aae', 0, troughY + 1.15, 0);
+    // 纤道与栏杆
+    B.box('canal', width + 4, 0.22, 2.0, '#b9a98b', 0, troughY + 1.2, 3.4, { outline: 0.012 });
+    for (let x = -width / 2; x <= width / 2; x += 6) {
+      B.box('canal', 0.14, 1.2, 0.14, ironDark, x, troughY + 1.9, 4.35, { outline: 0.01 });
     }
-    // 柏树
-    for (const [x, z] of [[-58, -12], [-46, -22], [52, -18], [60, -26]]) {
-      B.mesh('city', new THREE.ConeGeometry(2.2, 15, 7), '#5b6f45', { x, y: 7.5, z, outline: 0.02 });
-    }
-    for (const [x, z, h] of [[-52, 12, 9], [52, 12, 9], [-30, 16, 8], [30, 16, 10], [68, 2, 8], [-68, 2, 8]]) {
+    B.box('canal', width + 4, 0.14, 0.14, ironDark, 0, troughY + 2.5, 4.35, { outline: 0.01 });
+    B.box('trough', width + 4, 0.45, 0.2, ironDark, 0, troughY + 2.65, -2.45, { outline: 0.012 });
+
+    // 窄船：加长、抬高船舱，默认视角也能看到
+    B.box('boat', 16, 1.0, 2.8, '#2f4f45', 8, troughY + 0.7, 0, { outline: 0.012 });
+    B.box('boat', 10, 2.6, 2.4, '#b23a32', 8, troughY + 2.3, 0, { outline: 0.012 });
+    B.box('boat', 9.5, 0.2, 2.5, '#e8dcc0', 8, troughY + 3.8, 0, { outline: 0.01 });
+    for (const x of [3.8, 5.9, 8.0, 10.1, 12.2]) B.box('boat', 0.9, 0.7, 0.06, '#f4ecd8', x, troughY + 2.55, 1.22, { outline: 0.005 });
+    B.cyl('boat', 0.13, 0.13, 1.6, 6, '#2d2b28', 11.6, troughY + 4.5, 0, { outline: 0.01 });
+    B.box('boat', 0.9, 0.35, 0.3, '#c9b06a', 15.6, troughY + 1.3, 0, { outline: 0.01 });
+    B.person('boat', 14.8, -0.7, troughY + 1.3, '#e0b23c');
+    B.cyl('boat', 0.06, 0.06, 2.0, 5, '#5b4a34', 16.2, troughY + 2.3, 0, { outline: 0.005 });
+    B.mesh('boat', new THREE.PlaneGeometry(1.8, 1.1), '#c0362c', { x: 17.0, y: troughY + 2.9, z: 0, ry: 0.12, side: THREE.DoubleSide, outline: 0.008 });
+    B.person('canal', -22, 3.4, troughY + 1.3, '#3f5a63');
+    B.person('canal', 22, 3.4, troughY + 1.3, '#8f3f36');
+
+    // 树与云
+    for (const [x, z, h] of [[-96, -34, 12], [-72, -42, 10], [-40, -50, 11], [36, -48, 12], [70, -40, 10], [98, -30, 11], [-100, 26, 9], [-70, 38, 10], [66, 42, 9], [96, 30, 11]]) {
       B.tree('__scenery', x, z, h, '#6f9a4a');
     }
-    for (const [x, z] of [[-40, 10], [40, 10]]) B.bush('__scenery', x, z, 2.2, 0, '#6a9445');
-    B.person('__scenery', -10, 12, 0.3, '#3f6573'); B.person('__scenery', 14, 13, 0.3, '#b05a3c');
-    B.cloud(-100, 58, -80, 2.4); B.cloud(90, 68, -110, 2.8);
-    B.anchor('arcade', 30, 20, 6);
-    B.anchor('piers', -30, 5, 8);
-    B.anchor('repairs', -18.8, 11, 6);
-    B.anchor('channel', 0, 30, 0);
-    B.anchor('city', 38, 30, -28);
-  },
+    for (let i = 0; i < 12; i++) {
+      B.tree('__scenery', -96 + i * 17, -58 - (i % 3) * 4, 8 + (i % 4) * 2, '#648c45');
+    }
+    B.cloud(-90, 58, -80, 2.4); B.cloud(80, 64, -100, 2.8);
 
+    B.anchor('trough', -58, 39.2, 0);
+    B.anchor('piers', -47, 16, 5);
+    B.anchor('arches', 38, 34, 0);
+    B.anchor('canal', 34, 39, 3.4);
+    B.anchor('boat', 8, 44.5, 0);
+    B.anchor('valley', -26, 2, 12);
+  },
   'redflag': function (B) {
     B.ground(135, 0);
     const rockA = '#b98d61', rockB = '#a97c51', rockC = '#c79a6b';
@@ -912,6 +946,11 @@ export function partBounds(group) {
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   return { box, sphere };
 }
+
+
+
+
+
 
 
 
