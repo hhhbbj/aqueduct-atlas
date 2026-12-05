@@ -133,65 +133,71 @@ export const SITES = [
     ]
   },
   {
-    id: 'valens',
+    id: 'pontcysyllte',
     index: '03',
-    name: '瓦伦斯渡槽',
-    en: 'Valens Aqueduct',
-    country: '土耳其 · 伊斯坦布尔',
-    era: '公元 368 年 · 拜占庭',
-    tagline: '给君士坦丁堡送水的城市动脉',
-    lead: '现存桥段约 921 米，最高约 29 米，是东罗马首都供水系统中最醒目的地面段。',
+    name: '庞特卡萨尔特渡槽',
+    en: 'Pontcysyllte Aqueduct',
+    country: '英国 · 威尔士',
+    era: '1805 年 · 工业革命',
+    tagline: '把运河架到三十八米高',
+    lead: '细高的石墩托起一条铸铁水槽，窄船从迪河河谷上空驶过。1805 年建成，2009 年列入世界遗产。',
     stats: [
-      { k: '现存桥段', v: '约 921 m' },
-      { k: '最高', v: '约 29 m' },
-      { k: '供水系统', v: '约 250 km' },
-      { k: '建成', v: '368 年' }
+      { k: '全长', v: '307 m' },
+      { k: '最高', v: '38 m' },
+      { k: '拱数', v: '19 拱' },
+      { k: '世界遗产', v: '2009' }
     ],
     palette: {
-      top: '#70b7e0', bottom: '#dcecf4', fog: '#d6e5ec',
-      ground: '#9cb960', groundRim: '#74894a', accent: '#b05a3c', accent2: '#5d7a55'
+      top: '#6fb6df', bottom: '#dcecf4', fog: '#d9e6ea',
+      ground: '#9bbb6c', groundRim: '#738b4d', accent: '#c25a3a', accent2: '#4c6f6a'
     },
-    frame: { x: 0, y: 13, z: -3, r: 52 },
+    frame: { x: 0, y: 23, z: 0, r: 82 },
+    view: [0.45, 0.56, 0.95],
     photo: {
-      src: 'assets/photos/valens.jpg',
-      title: '瓦伦斯渡槽 · 实景',
-      caption: '金角湾边的瓦伦斯渡槽，拱下是今天的城市道路。',
-      credit: 'Abdullah Can Aldanmaz',
-      license: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Bozdo%C4%9Fan_Kemeri.jpg'
+      src: 'assets/photos/pontcysyllte.jpg',
+      title: '庞特卡萨尔特渡槽 · 实景',
+      caption: '窄船正从铸铁水槽里驶过，右侧是纤道。',
+      credit: 'Adrian Pingstone',
+      license: 'Public domain',
+      source: 'https://commons.wikimedia.org/wiki/File:Pontcysyllte_aqueduct_arp.jpg'
     },
-    view: [0.42, 0.4, 0.95],
-    story: '君士坦丁堡三面环水，城内却缺少足够的淡水。东罗马人从色雷斯丘陵引水，用隧洞、明渠和高架拱桥把水送进城中。瓦伦斯渡槽，就是这套巨型系统跨过谷地的那一段。',
+    story: '威尔士东北部的迪河河谷挡住了 Llangollen 运河。工程师 Thomas Telford 没有用石砌水槽，而是把铸铁板拼成一条轻而强的水槽，架在 18 座细高石墩上。1805 年通航时，船在 38 米高空从河谷上驶过——今天仍然如此。',
     parts: [
       {
-        id: 'arcade', name: '主拱廊', en: 'Main Arcade',
-        tag: '单层高拱',
-        text: '现存桥段以单层高拱为主，拱高跨大，像一排石制的城门。拱券把上部水槽的重量集中到桥墩，墩身再把它压进谷地两侧的岩层。',
-        facts: [{ k: '桥段', v: '约 921 m' }, { k: '最高', v: '约 29 m' }, { k: '拱形', v: '半圆拱' }]
+        id: 'trough', name: '铸铁水槽', en: 'Cast-iron Trough',
+        tag: '既是水道，也是梁',
+        text: '19 跨的铸铁水槽由铁板拼接，槽壁本身就是承重梁。水在槽里，纤道悬在一侧；从外面看，它像一条架在空中的铁槽。',
+        facts: [{ k: '材料', v: '铸铁板' }, { k: '槽宽', v: '约 3.6 m' }, { k: '建成', v: '1805' }]
       },
       {
-        id: 'piers', name: '石砌桥墩', en: 'Stone Piers',
-        tag: '宽厚的落脚点',
-        text: '桥墩宽厚，底部略放大，形成稳定的基础。墩身用石块与罗马混凝土分层砌筑，外表再包一层规整的石材。',
-        facts: [{ k: '材料', v: '石 + 罗马混凝土' }, { k: '断面', v: '下宽上窄' }, { k: '基础', v: '谷地岩基' }]
+        id: 'piers', name: '细高石墩', en: 'Stone Piers',
+        tag: '把铁槽举到 38 米',
+        text: '18 座石墩上窄下宽，最高 38 米。石墩把水槽和船的重量一路传进迪河两岸的岩基；细高的比例让整座桥看起来像一排石柱。',
+        facts: [{ k: '最高', v: '38 m' }, { k: '石墩', v: '18 座' }, { k: '断面', v: '上窄下宽' }]
       },
       {
-        id: 'repairs', name: '历代修补', en: 'Repairs',
-        tag: '一座活着的桥',
-        text: '拜占庭后期与奥斯曼时期都曾加固。砖石混砌、不同颜色的石块和补砌的墩面，像年轮一样记录着每一次地震和战乱后的修复。',
-        facts: [{ k: '修补', v: '拜占庭 / 奥斯曼' }, { k: '迹象', v: '砖石混砌' }, { k: '状态', v: '仍在使用' }]
+        id: 'arches', name: '铸铁拱肋', en: 'Cast-iron Arches',
+        tag: '能看穿的拱',
+        text: '每跨是一道铸铁拱肋，拱肋之间是空的，所以从侧面能看穿。它没有石砌渡槽的实心拱肩，这也是它和塞哥维亚最不一样的地方。',
+        facts: [{ k: '拱数', v: '19' }, { k: '单跨', v: '约 16 m' }, { k: '拱肋', v: '铸铁' }]
       },
       {
-        id: 'channel', name: '输水槽', en: 'Channel',
-        tag: '桥顶的水线',
-        text: '桥顶是一条封闭或半封闭的输水槽。为了让水在长距离内保持流动，整条系统要维持极小的纵坡，桥的高度也因此被精确控制。',
-        facts: [{ k: '系统', v: '泉—渠—隧洞—高架' }, { k: '总长', v: '约 250 km' }, { k: '关键', v: '纵坡控制' }]
+        id: 'canal', name: '运河与纤道', en: 'Canal & Towpath',
+        tag: '船在 38 米高空走',
+        text: '水槽里走窄船，旁边是纤道。船最初靠马拉，后来换成发动机；今天仍有游船从 38 米高空驶过。',
+        facts: [{ k: '运河', v: 'Llangollen' }, { k: '船', v: '窄船' }, { k: '纤道', v: '槽侧悬挑' }]
       },
       {
-        id: 'city', name: '金角湾与城市', en: 'The City',
-        tag: '从渡槽到蓄水池',
-        text: '水过桥后进入城内的蓄水池和分配点，再送到公共浴场、喷泉和民居。今天渡槽横跨阿塔图尔克大道，成了伊斯坦布尔最容易被经过的古迹。',
-        facts: [{ k: '终点', v: '城内蓄水池' }, { k: '今日', v: '跨城市主干道' }, { k: '意义', v: '城市供水史' }]
+        id: 'boat', name: '窄船', en: 'Narrowboat',
+        tag: '38 米高空的船',
+        text: '窄船只有约 2 米宽，刚好放进铸铁水槽；船头是尖的，船身低，才能从槽里通过。今天仍有游船从这条空中航道驶过。',
+        facts: [{ k: '船宽', v: '约 2 m' }, { k: '航道', v: 'Llangollen' }, { k: '现状', v: '游船通行' }]
+      },
+      {
+        id: 'valley', name: '迪河河谷', en: 'River Dee Valley',
+        tag: '桥下的河',
+        text: '桥下是迪河。1805 年通航时，它是世界上最高、最长的人工运河渡槽之一；2009 年列入世界遗产，至今仍在通航。',
+        facts: [{ k: '河谷', v: '迪河' }, { k: '世界遗产', v: '2009' }, { k: '现状', v: '仍通航' }]
       }
     ]
   },
@@ -381,6 +387,10 @@ export const SITES = [
 ];
 
 export const SITE_BY_ID = Object.fromEntries(SITES.map(s => [s.id, s]));
+
+
+
+
 
 
 
