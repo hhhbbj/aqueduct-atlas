@@ -1,30 +1,32 @@
 # 渡槽环游 · Aqueduct Atlas
 
-六座世界著名渡槽的漫画风三维展厅。整个网站是一个 `index.html`，双击即可离线打开。
+六座世界著名渡槽的漫画风三维展厅：加尔桥、塞哥维亚渡槽、瓦伦斯渡槽、红旗渠、湍河渡槽、加州渡槽。
 
-## 内容
+在线地址：**https://hhhbbj.github.io/aqueduct-atlas/**
 
-- 加尔桥（法国）
-- 塞哥维亚渡槽（西班牙）
-- 瓦伦斯渡槽（土耳其）
-- 红旗渠（中国河南林州）
-- 湍河渡槽（中国河南邓州）
-- 加州渡槽（美国）
+拖动环绕，点发光的构件飞近看构造说明；右上角是实景照片卡，点开看大图与署名。
 
-拖动环绕，点构件飞近看说明；右上角是实景照片卡，点开看大图与署名。
+## 结构
 
-## 说明
+```
+index.html            页面
+css/style.css         界面与漫画排版
+js/main.js            场景、天空、镜头、热点、界面
+js/models.js          六座渡槽的程序化建模
+js/sites.js           文字、构件、实景照片信息
+js/three.module.js    three.js r164
+js/OrbitControls.js   轨道控制器
+assets/photos/        实景照片
+```
 
-这是**公开版**：不包含湍河渡槽那张许可未知的网友供图，该馆显示“实景待补”；其余五张照片来自 Wikimedia Commons，均为 CC BY-SA。
+## 改内容
 
-## 许可
+- 文字、数据、构件、照片：`js/sites.js`
+- 几何模型：`js/models.js` 的 `BUILDERS`
+- 界面配色：`css/style.css`
 
-- 原创代码与程序化模型：MIT，见 `LICENSE`。
-- 实景照片：
-  - 加尔桥 — Krzysztof Golik / CC BY-SA 4.0
-  - 塞哥维亚渡槽 — Bernard Gagnon / CC BY-SA 3.0
-  - 瓦伦斯渡槽 — Abdullah Can Aldanmaz / CC BY-SA 4.0
-  - 红旗渠 — eregli bob / CC BY-SA 3.0
-  - 加州渡槽 — Dicklyon / CC BY-SA 4.0
+## 照片与许可
 
-照片保留署名，改编需以相同许可共享。
+- 原创代码与程序化模型：MIT，见 `LICENSE`
+- 实景照片：五张来自 Wikimedia Commons，CC BY-SA；湍河渡槽为网友供图（百度图片），许可未知，仅用于个人学习展示
+- 完整署名见 `素材许可与署名.md`
